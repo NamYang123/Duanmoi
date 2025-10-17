@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Giới thiệu - NamYang Books</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand:#0d4fd6;
+      --dark:#0b1720;
+      --muted:#6b7280;
+      --bg1:#f3f8ff;
+      --bg2:#e8f0ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:#222;
+    }
+
+    /* HEADER */
+    header{
+      position:sticky;
+      top:0;
+      z-index:1200;
+      background:var(--dark);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 20px;
+    }
+    .menu-btn{
+      background:transparent;border:0;color:#fff;font-size:22px;cursor:pointer;padding:8px;border-radius:8px;
+    }
+    .brand-wrap{display:flex;align-items:center;gap:12px}
+    .logo-mark{
+      width:44px;height:44px;border-radius:8px;
+      background:linear-gradient(90deg,var(--brand),#2fb6ff);
+      display:flex;align-items:center;justify-content:center;
+      color:#fff;font-weight:700;
+    }
+    .brand-title{font-weight:700;font-size:18px}
+    .brand-sub{font-size:12px;color:#9fbfd9;margin-top:2px}
+
+    /* SIDEBAR */
+    .sidebar {
+      position:fixed;left:0;top:0;height:100vh;width:260px;
+      transform:translateX(-120%);
+      transition:transform .35s ease;
+      background:linear-gradient(180deg,#020617 0%,rgba(2,6,23,0.98)100%);
+      color:#fff;z-index:1400;padding:70px 18px 20px;
+      display:flex;flex-direction:column;gap:16px;
+      box-shadow:10px 0 30px rgba(2,6,23,0.35);
+    }
+    .sidebar.active{transform:translateX(0);}
+    .sidebar a{
+      color:#dbeeff;text-decoration:none;padding:10px 12px;border-radius:8px;
+      display:flex;gap:10px;align-items:center;font-weight:500;
+    }
+    .sidebar a:hover{background:rgba(255,255,255,0.03);color:#9fd8ff;}
+    .sidebar .close-side{
+      position:absolute;top:12px;right:12px;background:transparent;
+      border:0;color:#fff;font-size:20px;cursor:pointer;
+    }
+    .overlay {
+      position:fixed;inset:0;background:rgba(0,0,0,0.42);
+      opacity:0;pointer-events:none;transition:opacity .28s ease;z-index:1350;
+    }
+    .overlay.show{opacity:1;pointer-events:auto;}
+    .bg-spot{
+      position:fixed;left:0;top:0;width:100%;height:100%;
+      background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,0.20),transparent 30%);
+      pointer-events:none;z-index:100;opacity:.95;
+    }
+
+    main{max-width:1100px;margin:36px auto;padding:20px;position:relative;z-index:1;}
+    .page-title{font-size:32px;color:#0a3d62;margin:8px 0 18px;}
+    .intro{font-size:16px;color:#394553;max-width:900px;margin-bottom:24px}
+
+    .about-section{
+      background:#fff;border-radius:16px;padding:30px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.06);
+      margin-bottom:28px;line-height:1.7;
+    }
+
+    .about-section h2{
+      color:var(--brand);
+      margin-top:0;
+    }
+
+    .mission{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:26px;
+      align-items:center;
+    }
+    .mission img{
+      width:100%;
+      border-radius:14px;
+      box-shadow:0 6px 18px rgba(2,6,23,0.08);
+    }
+
+    footer{max-width:1100px;margin:36px auto 60px;padding:12px 20px;color:var(--muted);text-align:center}
+
+    @media (max-width:900px){
+      .mission{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <button id="menuBtn" class="menu-btn" aria-label="Mở menu">☰</button>
+    <div class="brand-wrap">
+      <div class="logo-mark">NB</div>
+      <div>
+        <div class="brand-title">NamYang Books</div>
+        <div class="brand-sub">Sách & Văn phòng phẩm</div>
+      </div>
+    </div>
+  </header>
+
+  <div id="overlay" class="overlay"></div>
+
+  <aside id="sidebar" class="sidebar">
+    <button id="closeSide" class="close-side">✖</button>
+    <a href="index.html">🏠 &nbsp; Trang chủ</a>
+    <a href="gioithieu.html">📖 &nbsp; Giới thiệu</a>
+    <a href="lienhe.html">📬 &nbsp; Liên hệ</a>
+    <a href="khampha.html">✨ &nbsp; Khám phá thêm</a>
+    <div style="margin-top:auto;color:#9fbfd9;font-size:13px">© 2025 NamYang Books</div>
+  </aside>
+
+  <div id="bgSpot" class="bg-spot"></div>
+
+  <main>
+    <h1 class="page-title">Giới thiệu về NamYang Books</h1>
+    <p class="intro">Chào mừng bạn đến với <strong>NamYang Books</strong> – nơi mang đến những cuốn sách, dụng cụ học tập và sản phẩm văn phòng phẩm chất lượng, truyền cảm hứng học hỏi và sáng tạo cho mọi lứa tuổi.</p>
+
+    <div class="about-section">
+      <h2>🌱 Hành trình hình thành và phát triển</h2>
+      <p>Bắt đầu từ một cửa hàng nhỏ vào năm 2020, NamYang Books được thành lập với sứ mệnh lan tỏa văn hóa đọc và khơi dậy niềm đam mê tri thức trong cộng đồng. Với tinh thần tiên phong và sự tận tâm, chúng tôi không ngừng mở rộng danh mục sản phẩm — từ sách học tập, kỹ năng sống, tiểu thuyết, đến văn phòng phẩm và quà tặng sáng tạo.</p>
+      <p>Chúng tôi tin rằng một cuốn sách hay có thể thay đổi một cuộc đời, và mỗi sản phẩm đều mang theo giá trị riêng biệt, được chọn lựa cẩn thận để mang đến trải nghiệm tốt nhất cho khách hàng.</p>
+    </div>
+
+    <div class="about-section mission">
+      <div>
+        <h2>🚀 Sứ mệnh & Tầm nhìn</h2>
+        <p>NamYang Books hướng tới trở thành thương hiệu đáng tin cậy hàng đầu trong lĩnh vực sách và văn phòng phẩm tại Việt Nam, mang đến trải nghiệm mua sắm hiện đại, nhanh chóng và tiện lợi.</p>
+        <ul>
+          <li>📚 Lan tỏa văn hóa đọc đến mọi người, đặc biệt là thế hệ trẻ.</li>
+          <li>🤝 Đặt trải nghiệm và niềm tin của khách hàng lên hàng đầu.</li>
+          <li>💡 Không ngừng sáng tạo, đổi mới để mang lại giá trị bền vững.</li>
+        </ul>
+      </div>
+      <img src="images/about-banner.jpg" alt="NamYang Books">
+    </div>
+
+    <div class="about-section">
+      <h2>💬 Cam kết chất lượng</h2>
+      <p>Mỗi sản phẩm tại NamYang Books đều được chọn lọc kỹ lưỡng về nguồn gốc và chất lượng. Chúng tôi hợp tác trực tiếp với các nhà xuất bản và nhà cung cấp uy tín để đảm bảo hàng chính hãng, giá cả hợp lý và dịch vụ hậu mãi tận tình.</p>
+      <p>Chúng tôi không chỉ bán sách — chúng tôi chia sẻ tri thức, niềm vui, và cảm hứng sống tích cực đến với bạn đọc khắp nơi.</p>
+    </div>
+
+    <div class="about-section">
+      <h2>📞 Liên hệ với chúng tôi</h2>
+      <p>Nếu bạn có bất kỳ góp ý, thắc mắc hoặc mong muốn hợp tác, đừng ngần ngại <a href="lienhe.html" style="color:var(--brand);font-weight:600;text-decoration:none;">liên hệ ngay tại đây</a> để được hỗ trợ nhanh nhất.</p>
+    </div>
+  </main>
+
+  <footer>© 2025 NamYang Books — Lan tỏa tri thức, kết nối yêu thương 💙</footer>
+
+  <script>
+    const menuBtn=document.getElementById('menuBtn');
+    const sidebar=document.getElementById('sidebar');
+    const closeSide=document.getElementById('closeSide');
+    const overlay=document.getElementById('overlay');
+    const bgSpot=document.getElementById('bgSpot');
+
+    function openSidebar(){
+      sidebar.classList.add('active');
+      overlay.classList.add('show');
+      document.body.style.overflow='hidden';
+    }
+    function closeSidebar(){
+      sidebar.classList.remove('active');
+      overlay.classList.remove('show');
+      document.body.style.overflow='';
+    }
+    menuBtn.addEventListener('click',openSidebar);
+    closeSide.addEventListener('click',closeSidebar);
+    overlay.addEventListener('click',closeSidebar);
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSidebar();});
+    document.addEventListener('mousemove',e=>{
+      bgSpot.style.setProperty('--mx',e.clientX+'px');
+      bgSpot.style.setProperty('--my',e.clientY+'px');
+      bgSpot.style.background=`radial-gradient(circle at ${e.clientX}px ${e.clientY}px, rgba(255,255,255,0.20), transparent 30%)`;
+    });
+  </script>
+</body>
+</html>
+

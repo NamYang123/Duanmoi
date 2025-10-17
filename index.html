@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NamYang Books — Shop mẫu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#0d4fd6;
+      --dark:#0b1720;
+      --muted:#6b7280;
+      --bg:#f5f6f4;
+      --card:#fff;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;margin:0;background:var(--bg);color:#111;-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    /* Topbar */
+    .topbar{
+      position:fixed;top:0;left:0;right:0;height:68px;background:var(--dark);display:flex;align-items:center;gap:12px;padding:10px 18px;z-index:1200;
+      color:#fff;
+    }
+    .menu-btn{font-size:22px;background:transparent;border:0;color:#fff;cursor:pointer;padding:8px;border-radius:8px}
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo .mark{width:42px;height:42px;border-radius:8px;background:linear-gradient(90deg,var(--brand),#2fb6ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+    .logo .brand{font-weight:700;font-size:18px;color:#bfe7ff}
+    .searchbar{flex:1;display:flex;justify-content:center}
+    .searchbar input{width:520px;max-width:60vw;padding:10px 14px;border-radius:10px;border:0;outline:none}
+    .top-actions{display:flex;align-items:center;gap:10px}
+    .cart-btn{background:#fff;color:var(--dark);border:0;padding:8px 12px;border-radius:10px;cursor:pointer;font-weight:600}
+
+    /* Side menu (drawer) */
+    .side-menu{position:fixed;left:-280px;top:0;height:100vh;width:260px;background:#fff;box-shadow:2px 0 30px rgba(2,6,23,0.15);transition:left .28s;z-index:1300;padding:70px 18px}
+    .side-menu.active{left:0}
+    .side-menu a{display:block;padding:12px 6px;color:#1f2937;text-decoration:none;border-radius:8px;margin-bottom:8px}
+    .side-menu .close-menu{position:absolute;top:12px;right:8px;border:0;background:transparent;font-size:20px;cursor:pointer}
+
+    /* Layout */
+    .container{max-width:1200px;margin:90px auto;padding:0 18px;display:flex;gap:18px}
+    /* Categories sidebar fixed */
+    .categories{
+      width:220px;
+      position:sticky;
+      top:70px;
+      height:calc(100vh - 70px);
+      background:var(--card);
+      border-radius:12px;
+      padding:18px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.06);
+      align-self:flex-start;
+    }
+    .categories h3{margin-bottom:12px}
+    .category-list{display:flex;flex-direction:column;gap:8px}
+    .category-item{padding:10px;border-radius:8px;cursor:pointer;color:var(--muted)}
+    .category-item:hover{background:rgba(13,79,214,0.06);color:var(--brand);font-weight:600}
+    .category-item.active{background:rgba(13,79,214,0.08);color:var(--brand);font-weight:700}
+
+    /* Products area */
+    .products-area{flex:1}
+    .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+    .card{background:var(--card);padding:14px;border-radius:14px;box-shadow:0 10px 30px rgba(2,6,23,0.04);display:flex;flex-direction:column;height:100%}
+    .card img{width:100%;height:170px;object-fit:cover;border-radius:10px}
+    .meta{font-size:13px;color:var(--muted);margin-top:8px}
+    .title{font-weight:700;margin-top:8px}
+    .price{color:var(--brand);font-weight:800;margin-top:10px}
+    .card .actions{margin-top:auto;display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer}
+    .btn-primary{background:var(--brand);color:#fff}
+    .btn-outline{background:#f3f4f6;color:#111}
+
+    /* Cart panel */
+    .cart-panel{position:fixed;right:-420px;top:0;width:380px;height:100vh;background:#fff;box-shadow:-10px 0 30px rgba(2,6,23,0.12);transition:right .28s;z-index:1400;display:flex;flex-direction:column}
+    .cart-panel.open{right:0}
+    .cart-header{display:flex;justify-content:space-between;align-items:center;padding:18px;border-bottom:1px solid #efefef;position:sticky;top:0;background:#fff;z-index:5}
+    .cart-header h2{margin:0;font-size:18px}
+    .close-cart{font-size:22px;cursor:pointer;color:#444}
+    .cart-items{padding:12px;flex:1;overflow:auto}
+    .cart-item{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;border-bottom:1px solid #f2f2f2}
+    .cart-item img{width:64px;height:64px;border-radius:8px;object-fit:cover}
+    .cart-info{flex:1}
+    .cart-controls{display:flex;align-items:center;gap:8px}
+    .qty-btn{width:34px;height:34px;border-radius:8px;border:0;background:#f3f4f6;cursor:pointer}
+    .cart-footer{padding:16px;border-top:1px solid #efefef}
+    .subtotal{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+    .checkout-btn{width:100%;padding:12px;border-radius:10px;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}
+
+    /* Modal checkout */
+    .modal{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;z-index:1500;padding:20px}
+    .modal.show{display:flex}
+    .modal-card{width:520px;max-width:100%;background:#fff;border-radius:12px;padding:18px;box-shadow:0 10px 40px rgba(2,6,23,0.18)}
+    .modal-card h3{margin-bottom:8px}
+    .form-row{display:flex;gap:8px}
+    .form-row .col{flex:1}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    .form-group input,.form-group textarea{padding:10px;border-radius:8px;border:1px solid #e5e7eb;outline:none}
+    .form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .searchbar input{width:50vw}
+      .categories{display:none}
+      .container{margin-top:78px;padding:0 12px}
+    }
+    @media (max-width:600px){
+      .topbar{padding:8px}
+      .searchbar input{display:none}
+      .logo .brand{font-size:16px}
+      .card img{height:150px}
+      .cart-panel{width:100%}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar">
+    <button id="menuToggle" class="menu-btn" aria-label="menu">☰</button>
+    <div class="logo">
+      <div class="mark">NB</div>
+      <div>
+        <div class="brand">NamYang Books</div>
+        <div style="font-size:12px;color:#9fbfd9">Sách & Văn phòng phẩm</div>
+      </div>
+    </div>
+
+    <div class="searchbar">
+      <input id="searchInput" type="search" placeholder="Tìm sách, tác giả, ISBN..." aria-label="Tìm kiếm"/>
+    </div>
+
+    <div class="top-actions">
+      <button id="openCartBtn" class="cart-btn">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <!-- Side menu -->
+  <nav class="side-menu" id="sideMenu" aria-hidden="true">
+    <button id="closeMenu" class="close-menu" aria-label="close">✖</button>
+    <a href="index.html">🏠 Trang chủ</a>
+    <a href="gioithieu.html">ℹ️ Giới thiệu</a>
+    <a href="lienhe.html">📞 Liên hệ</a>
+    <a href="khamphathem.html">✨ Khám phá thêm</a>
+  </nav>
+
+  <!-- Main container -->
+  <div class="container">
+    <!-- Categories -->
+    <aside class="categories" id="categoryList">
+      <h3>Danh mục</h3>
+      <div class="category-list">
+        <div class="category-item active" data-cat="all">Tất cả</div>
+        <div class="category-item" data-cat="laptrinh">Lập trình</div>
+        <div class="category-item" data-cat="web">Web</div>
+        <div class="category-item" data-cat="thietke">Thiết kế</div>
+        <div class="category-item" data-cat="ngoaingu">Ngoại ngữ</div>
+        <div class="category-item" data-cat="kinhdoanh">Kinh doanh</div>
+        <div class="category-item" data-cat="vanhoc">Văn học</div>
+        <div class="category-item" data-cat="thieunhi">Thiếu nhi</div>
+      </div>
+    </aside>
+
+    <!-- Products area -->
+    <section class="products-area">
+      <div class="toolbar">
+        <div><strong id="resultCount">0</strong> sản phẩm</div>
+        <div class="controls">
+          <select id="sortSel" style="padding:8px;border-radius:8px;border:1px solid #e5e7eb">
+            <option value="default">Mặc định</option>
+            <option value="price-asc">Giá thấp → cao</option>
+            <option value="price-desc">Giá cao → thấp</option>
+            <option value="name">Tên A → Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+  </div>
+
+  <!-- Cart panel -->
+  <aside id="cartPanel" class="cart-panel" aria-hidden="true">
+    <div class="cart-header">
+      <div>
+        <h2>Giỏ hàng</h2>
+        <div style="font-size:13px;color:var(--muted)" id="cartItemCount">0 sản phẩm</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button id="clearCartBtn" class="btn" style="background:transparent;padding:6px;border-radius:8px">Xóa tất cả</button>
+        <div id="closeCart" class="close-cart" title="Đóng giỏ hàng">✖</div>
+      </div>
+    </div>
+
+    <div id="cartItems" class="cart-items">
+      <!-- items -->
+      <div style="padding:18px;color:var(--muted)">Giỏ hàng trống</div>
+    </div>
+
+    <div class="cart-footer">
+      <div class="subtotal"><span>Tạm tính</span><span id="subtotal">0₫</span></div>
+      <button id="checkoutBtn" class="checkout-btn">Thanh toán</button>
+    </div>
+  </aside>
+
+  <!-- Checkout modal -->
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <h3>Thông tin đặt hàng</h3>
+      <p style="color:var(--muted);margin-bottom:8px">Vui lòng điền thông tin giao hàng</p>
+      <form id="orderForm">
+        <div class="form-row">
+          <div class="col form-group">
+            <label>Họ và tên</label>
+            <input id="custName" type="text" required>
+          </div>
+          <div class="col form-group">
+            <label>Số điện thoại</label>
+            <input id="custPhone" type="tel" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input id="custEmail" type="email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Địa chỉ giao hàng</label>
+          <input id="custAddress" type="text" required>
+        </div>
+
+        <div class="form-group">
+          <label>Ghi chú (tùy chọn)</label>
+          <textarea id="custNote" rows="3"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelOrder" class="btn btn-outline">Hủy</button>
+          <button type="submit" class="btn btn-primary">Gửi đơn & Thanh toán</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    /******************** App Data ********************/
+    // tạo 200 sản phẩm mẫu
+    const SAMPLE_CATEGORIES = ['laptrinh','web','thietke','ngoaingu','kinhdoanh','vanhoc','thieunhi'];
+    const AUTHORS = ['Nguyễn A','Trần B','Phạm C','Lê D','Ngô E','Võ F','Hoàng G','Phan H','Trịnh I'];
+    const PRODUCTS = [];
+    for(let i=1;i<=200;i++){
+      const cat = SAMPLE_CATEGORIES[i % SAMPLE_CATEGORIES.length];
+      const author = AUTHORS[i % AUTHORS.length];
+      PRODUCTS.push({
+        id: i,
+        title: (cat==='laptrinh' ? 'Lập trình ' : cat==='web' ? 'HTML & CSS ' : cat==='thietke' ? 'Thiết kế ' : cat==='ngoaingu' ? 'Tiếng Anh ' : cat==='kinhdoanh' ? 'Kinh doanh ' : cat==='vanhoc' ? 'Văn học ' : 'Sách thiếu nhi ') + i,
+        author,
+        category: cat,
+        price: Math.round(50000 + Math.random()*200000),
+        img: `https://picsum.photos/seed/book${i}/600/400`
+      });
+    }
+
+    /******************** State ********************/
+    let state = {
+      products: PRODUCTS.slice(),
+      shown: PRODUCTS.slice(),
+      cart: JSON.parse(localStorage.getItem('namyang_cart_v1') || '[]'),
+      filterCategory: 'all',
+      query: '',
+      sort: 'default'
+    };
+
+    /******************** Helpers ********************/
+    const $ = id => document.getElementById(id);
+    const formatVND = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + '₫';
+
+    /******************** Render functions ********************/
+    const productGrid = $('productGrid');
+    const resultCount = $('resultCount');
+
+    function renderProducts(list){
+      resultCount.textContent = list.length;
+      if(list.length === 0){
+        productGrid.innerHTML = '<div style="padding:20px;color:var(--muted)">Không tìm thấy sản phẩm phù hợp.</div>';
+        return;
+      }
+      productGrid.innerHTML = list.map(p => `
+        <article class="card">
+          <img src="${p.img}" alt="${p.title}">
+          <div class="meta">${p.category} • ${p.author}</div>
+          <div class="title">${p.title}</div>
+          <div class="price">${formatVND(p.price)}</div>
+          <div class="actions">
+            <button class="btn btn-outline" onclick="quickView(${p.id})">Xem</button>
+            <button class="btn btn-primary" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // initial render
+    renderProducts(state.shown);
+
+    /******************** Search, category, sort ********************/
+    const searchInput = $('searchInput');
+    const sortSel = $('sortSel');
+    const categoryEls = document.querySelectorAll('.category-item');
+
+    function applyFilters(){
+      const q = state.query.trim().toLowerCase();
+      let list = state.products.filter(p => {
+        if(state.filterCategory !== 'all' && p.category !== state.filterCategory) return false;
+        if(q){
+          return p.title.toLowerCase().includes(q) || (p.author && p.author.toLowerCase().includes(q));
+        }
+        return true;
+      });
+
+      if(state.sort === 'price-asc'){ list.sort((a,b)=>a.price-b.price); }
+      else if(state.sort === 'price-desc'){ list.sort((a,b)=>b.price-a.price); }
+      else if(state.sort === 'name'){ list.sort((a,b)=>a.title.localeCompare(b.title)); }
+
+      state.shown = list;
+      renderProducts(list);
+    }
+
+    searchInput.addEventListener('input', e => {
+      state.query = e.target.value;
+      applyFilters();
+    });
+
+    sortSel.addEventListener('change', e => {
+      state.sort = e.target.value;
+      applyFilters();
+    });
+
+    categoryEls.forEach(el => {
+      el.addEventListener('click', () => {
+        categoryEls.forEach(x=>x.classList.remove('active'));
+        el.classList.add('active');
+        state.filterCategory = el.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    /******************** Quick view (simple) ********************/
+    function quickView(id){
+      const p = state.products.find(x=>x.id===id);
+      if(!p) return;
+      // đơn giản: thêm ra confirm (bạn có thể thay bằng modal chi tiết)
+      if(confirm(`Mua nhanh "${p.title}" — ${formatVND(p.price)} ?`)){
+        addToCart(id);
+      }
+    }
+    window.quickView = quickView;
+
+    /******************** Cart logic ********************/
+    const cartPanel = $('cartPanel');
+    const cartItemsEl = $('cartItems');
+    const cartCountEl = $('cartCount');
+    const cartItemCount = $('cartItemCount');
+    const subtotalEl = $('subtotal');
+
+    function saveCart(){ localStorage.setItem('namyang_cart_v1', JSON.stringify(state.cart)); }
+
+    function updateCartUI(){
+      // count
+      const totalQty = state.cart.reduce((s,i)=>s+i.qty,0);
+      cartCountEl.textContent = totalQty;
+      cartItemCount.textContent = `${state.cart.length} sản phẩm`;
+
+      // items
+      if(state.cart.length === 0){
+        cartItemsEl.innerHTML = '<div style="padding:18px;color:var(--muted)">Giỏ hàng trống</div>';
+      } else {
+        cartItemsEl.innerHTML = state.cart.map(item => `
+          <div class="cart-item" data-id="${item.id}">
+            <img src="${item.img}" alt="${item.title}">
+            <div class="cart-info">
+              <div style="font-weight:700">${item.title}</div>
+              <div style="color:var(--muted);margin-top:6px">${formatVND(item.price)}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+              <div class="cart-controls">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                <div style="min-width:26px;text-align:center">${item.qty}</div>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
+              <button class="btn" style="background:transparent;color:var(--muted)" onclick="removeItem(${item.id})">Xóa</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const sum = state.cart.reduce((s,i)=>s + i.price*i.qty, 0);
+      subtotalEl.textContent = formatVND(sum);
+      saveCart();
+    }
+
+    function addToCart(id){
+      const p = state.products.find(x=>x.id===id);
+      if(!p) return;
+      const existing = state.cart.find(x=>x.id===id);
+      if(existing) existing.qty++;
+      else state.cart.push({...p, qty:1});
+      updateCartUI();
+      openCart(); // mở khi thêm
+    }
+    window.addToCart = addToCart;
+
+    function changeQty(id, delta){
+      const idx = state.cart.findIndex(x=>x.id===id);
+      if(idx === -1) return;
+      state.cart[idx].qty += delta;
+      if(state.cart[idx].qty <= 0) state.cart.splice(idx,1);
+      updateCartUI();
+    }
+    window.changeQty = changeQty;
+
+    function removeItem(id){
+      state.cart = state.cart.filter(x=>x.id!==id);
+      updateCartUI();
+    }
+    window.removeItem = removeItem;
+
+    function clearCart(){
+      if(!confirm('Xóa tất cả sản phẩm trong giỏ hàng?')) return;
+      state.cart = [];
+      updateCartUI();
+    }
+
+    document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+
+    // load existing
+    updateCartUI();
+
+    /******************** Open/close cart & menu ********************/
+    const openCartBtn = $('openCartBtn');
+    const closeCartBtn = $('closeCart');
+    const menuToggle = $('menuToggle');
+    const sideMenu = $('sideMenu');
+    const closeMenu = $('closeMenu');
+
+    function openCart(){ cartPanel.classList.add('open'); cartPanel.setAttribute('aria-hidden','false'); }
+    function closeCart(){ cartPanel.classList.remove('open'); cartPanel.setAttribute('aria-hidden','true'); }
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+
+    // click outside cart closes it (desktop)
+    document.addEventListener('click', (e)=>{
+      const target = e.target;
+      if(cartPanel.classList.contains('open')){
+        if(!cartPanel.contains(target) && !openCartBtn.contains(target)){
+          closeCart();
+        }
+      }
+    });
+
+    // menu drawer
+    menuToggle.addEventListener('click', ()=>{ sideMenu.classList.add('active'); sideMenu.setAttribute('aria-hidden','false'); });
+    closeMenu.addEventListener('click', ()=>{ sideMenu.classList.remove('active'); sideMenu.setAttribute('aria-hidden','true'); });
+
+    /******************** Checkout & EmailJS ********************/
+    // EmailJS init
+    (function(){
+      if(window.emailjs){
+        try{
+          emailjs.init('cp-_pCD3JKCrKRPDE'); // public key you provided
+        }catch(e){
+          console.warn('EmailJS init error', e);
+        }
+      }
+    })();
+
+    const checkoutBtn = $('checkoutBtn');
+    const checkoutModal = $('checkoutModal');
+    const orderForm = $('orderForm');
+    const cancelOrder = $('cancelOrder');
+
+    checkoutBtn.addEventListener('click', ()=>{
+      if(state.cart.length === 0){ alert('Giỏ hàng trống'); return; }
+      // open modal
+      checkoutModal.classList.add('show');
+      checkoutModal.setAttribute('aria-hidden','false');
+    });
+
+    cancelOrder.addEventListener('click', ()=>{
+      checkoutModal.classList.remove('show');
+      checkoutModal.setAttribute('aria-hidden','true');
+    });
+
+    // submit form -> send via EmailJS
+    orderForm.addEventListener('submit', (ev)=>{
+      ev.preventDefault();
+      // collect form
+      const name = $('custName').value.trim();
+      const phone = $('custPhone').value.trim();
+      const email = $('custEmail').value.trim();
+      const address = $('custAddress').value.trim();
+      const note = $('custNote').value.trim();
+
+      if(!name || !phone || !email || !address){
+        alert('Vui lòng điền đầy đủ họ tên, số điện thoại, email và địa chỉ.');
+        return;
+      }
+
+      // prepare order summary string
+      const itemsText = state.cart.map(i => `${i.title} (x${i.qty}) — ${formatVND(i.price)} mỗi cái`).join('\n');
+      const total = state.cart.reduce((s,i)=>s + i.price*i.qty,0);
+
+      // params must match your template variables (based on what you showed earlier)
+      const params = {
+        user_name: name,
+        user_email: email,
+        user_phone: phone,
+        user_address: address,
+        user_message: note || '(không có)',
+        user_product: itemsText,
+        user_quantity: state.cart.reduce((s,i)=>s+i.qty,0).toString(),
+        user_total: formatVND(total),
+        sent_date: new Date().toLocaleString()
+      };
+
+      // send via EmailJS
+      // service & template IDs you provided
+      emailjs.send('service_yi99a4m','template_mpecaj2', params)
+        .then((resp)=>{
+          console.log('EmailJS success', resp);
+          alert('✅ Đặt hàng thành công! Chúng tôi đã gửi thông tin đơn hàng tới email của bạn.');
+          // reset cart & close modal & panel
+          state.cart = [];
+          updateCartUI();
+          checkoutModal.classList.remove('show');
+          checkoutModal.setAttribute('aria-hidden','true');
+          closeCart();
+          orderForm.reset();
+        })
+        .catch((err)=>{
+          console.error('EmailJS error', err);
+          alert('❌ Gửi đơn hàng thất bại. Vui lòng thử lại hoặc liên hệ quản trị viên.');
+        });
+
+    });
+
+    /******************** Init UI state ********************/
+    // initial apply filters
+    applyFilters();
+
+    // keyboard ESC closes modal & cart
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        checkoutModal.classList.remove('show');
+        closeCart();
+        sideMenu.classList.remove('active');
+      }
+    });
+
+    // accessibility: clicking overlay modal closes
+    checkoutModal.addEventListener('click', (e)=>{
+      if(e.target === checkoutModal){
+        checkoutModal.classList.remove('show');
+      }
+    });
+
+  </script>
+</body>
+</html>
